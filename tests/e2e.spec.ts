@@ -12,6 +12,10 @@ test.describe('E2E - Homepage & Visual Elements', () => {
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
+    const closePopup = page.locator('button.risk-popup-close');
+    await expect(closePopup).toBeVisible({ timeout: 5000 });
+    await closePopup.click();
+
     // 1. Heading verification
     const heading = page.locator('h1');
     await expect(heading).toBeVisible();
@@ -61,6 +65,10 @@ test.describe('E2E - Navigation Functionality', () => {
   test('desktop navigation links route correctly', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
+    const closePopup = page.locator('button.risk-popup-close');
+    await expect(closePopup).toBeVisible({ timeout: 5000 });
+    await closePopup.click();
+
     // Navigate to Product
     await page.click('header.site-header nav >> text=Product');
     await page.waitForURL('**/product');
@@ -82,6 +90,10 @@ test.describe('E2E - Navigation Functionality', () => {
     // Emulate mobile viewport
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    const closePopup = page.locator('button.risk-popup-close');
+    await expect(closePopup).toBeVisible({ timeout: 5000 });
+    await closePopup.click();
 
     // Ensure menu button exists
     const menuToggle = page.locator('.menu-toggle');
@@ -225,5 +237,43 @@ test.describe('E2E - Contact & Pilot Form Validation', () => {
     // Verify "Save a copy of your enquiry" backup button exists
     const downloadBtn = errorAlert.locator('button', { hasText: 'Save a copy' });
     await expect(downloadBtn).toBeVisible();
+  });
+});
+
+test.describe('E2E - Landing Risk Assessment Popup', () => {
+  test('displays offer popup on landing page, opens 5-field form, and records frontend submission', async ({ page }) => {
+    await page.route('https://www.googletagmanager.com/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
+    );
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    const dialog = page.locator('dialog.risk-popup-dialog');
+    await expect(dialog).toBeVisible({ timeout: 5000 });
+    await expect(dialog.locator('h2')).toContainText('We walk your plant.');
+    await expect(dialog.locator('h2')).toContainText('risk report.');
+
+    // Transition to the 5-field form on CTA click
+    await dialog.locator('button.risk-popup-cta', { hasText: 'Schedule your on-site visit' }).click();
+    const form = dialog.locator('form.risk-popup-form');
+    await expect(form).toBeVisible();
+
+    await form.locator('input[name="name"]').fill('Nirmalya QA');
+    await form.locator('input[name="email"]').fill('nirmalya@test-plant.internal');
+    await form.locator('input[name="jobTitle"]').fill('Maintenance Head');
+    await form.locator('input[name="phone"]').fill('+91 98765 43210');
+    await form.locator('select[name="industrySector"]').selectOption('Steel & Metals');
+    await form.locator('button[type="submit"]').click();
+
+    // Verify frontend confirmation summary
+    const successView = dialog.locator('.risk-popup-success');
+    await expect(successView).toBeVisible();
+    await expect(successView).toContainText('Thank you, Nirmalya QA.');
+    await expect(successView).toContainText('Maintenance Head');
+    await expect(successView).toContainText('Steel & Metals');
+
+    // Dismiss popup cleanly
+    await dialog.locator('button.risk-popup-cta', { hasText: 'Done' }).click();
+    await expect(dialog).not.toBeVisible();
   });
 });
