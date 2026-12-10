@@ -11,6 +11,8 @@ const ROUTES_TO_TEST = [
   { path: '/industries/mining', expectedTitle: /Mining|RevUptime/i },
   { path: '/roi-calculator', expectedTitle: /ROI Calculator|RevUptime/i },
   { path: '/resources', expectedTitle: /Resources|RevUptime/i },
+  { path: '/blog/reduce-unplanned-downtime', expectedTitle: /Unplanned Downtime|RevUptime/i },
+  { path: '/blog/predictive-maintenance-in-manufacturing', expectedTitle: /Predictive Maintenance in Manufacturing|RevUptime/i },
   { path: '/pilot', expectedTitle: /Pilot|RevUptime/i },
   { path: '/about', expectedTitle: /About|RevUptime/i },
   { path: '/contact', expectedTitle: /Contact|RevUptime/i },
