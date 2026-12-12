@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Navbar, Footer } from '@/components/marketing/layout';
 import { JsonLd } from '@/components/seo/json-ld';
 import { seo } from '@/data/seo';
@@ -46,8 +47,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta name="google-site-verification" content="M69gOIV1spwVedlUbBvRzHe5s5oOAFmeAGW00rM-41A" />
-    {/* Google Tag Manager */}
-    <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
     <JsonLd data={siteJsonLd} />
-  </head><body>{/* Google Tag Manager (noscript) */}<noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript><a className="skip-link" href="#main">Skip to content</a><Navbar />{children}<Footer /></body></html>;
+  </head><body>{/* Google Tag Manager (noscript) */}<noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript><a className="skip-link" href="#main">Skip to content</a><Navbar />{children}<Footer /><Script id="gtm-script" strategy="afterInteractive">{gtmScript}</Script></body></html>;
 }

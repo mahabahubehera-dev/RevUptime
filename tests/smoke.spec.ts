@@ -9,6 +9,7 @@ const ROUTES_TO_TEST = [
   { path: '/industries', expectedTitle: /Industries|RevUptime/i },
   { path: '/industries/steel', expectedTitle: /Steel|RevUptime/i },
   { path: '/industries/mining', expectedTitle: /Mining|RevUptime/i },
+  { path: '/industries/aqua', expectedTitle: /Aqua|RevUptime/i },
   { path: '/roi-calculator', expectedTitle: /ROI Calculator|RevUptime/i },
   { path: '/resources', expectedTitle: /Resources|RevUptime/i },
   { path: '/blog/reduce-unplanned-downtime', expectedTitle: /Unplanned Downtime|RevUptime/i },

@@ -10,6 +10,7 @@ export const industries = [
  {image:'/images/industries/tires.webp',imageAlt:'Tires moving through a manufacturing line',name:'Tire Manufacturing',href:'/industries/tires',tag:'PRODUCTION LINES',description:'Monitor mixers, mills, extruders and conveyor equipment through demanding duty cycles.'},
  {image:'/images/industries/food.webp',imageAlt:'Bottles on a stainless steel production conveyor',name:'Food & Beverage',href:'/industries/food-beverage',tag:'PRODUCTION & UTILITIES',description:'Add condition visibility to process equipment and plant utility assets.'},
  {image:'/images/industries/pharma.webp',imageAlt:'Stainless steel equipment in a pharmaceutical cleanroom',name:'Pharmaceuticals',href:'/industries/pharma',tag:'CONTROLLED PRODUCTION',description:'Support maintenance planning across HVAC, pumps, compressors and production-support equipment.'},
+ {image:'/images/industries/aqua.jpg',imageAlt:'Commercial shrimp aquaculture pond with running paddle-wheel aerators',name:'Aqua',href:'/industries/aqua',tag:'AQUACULTURE & SHRIMP PONDS',description:'Monitor pond aerators for vibration and motor current alongside continuous shrimp pond Dissolved Oxygen (DO) and pH monitoring.'},
 ];
 export const assets = [
  {name:'Motors',detail:'Drive-end bearings · Vibration · Temperature',icon:'motor',imageAlt:'Blue industrial electric motor mounted on a factory floor'},
